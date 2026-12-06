@@ -7,6 +7,7 @@ import {
 import ProfileSection from "@/components/Profile/ProfileSection";
 import AccountSection from "@/components/Profile/Accountsection ";
 import PasswordSection from "@/components/Profile/Password";
+import Helmet from "@/components/Helmet";
 import { useState } from "react";
 
 // ─── Section IDs ─────────────────────────────────────────────────────────────
@@ -26,6 +27,7 @@ export default function Profile() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+      <Helmet title="Profile Settings | Auto API" />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
 
         {/* Page Title */}

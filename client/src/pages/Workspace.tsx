@@ -1,4 +1,5 @@
 import CreateWorkspaceForm from '@/components/Workspace/CreateWorkspaceForm'
+import Helmet from '@/components/Helmet';
 import api from '@/lib/api';
 
 export interface User {
@@ -11,6 +12,7 @@ export default function Index() {
 
   return (
     <>
+      <Helmet title="Create Workspace | Auto API" />
       <CreateWorkspaceForm
         onSubmit={async (data) => {
           const payload = {

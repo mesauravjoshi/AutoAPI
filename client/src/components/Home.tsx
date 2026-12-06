@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '@/hooks/useTheme';
+import Helmet from '@/components/Helmet';
 
 const Hero: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
@@ -9,6 +10,7 @@ const Hero: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+      <Helmet title="Auto API | Test APIs Faster" />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Navigation Bar */}
         <nav className="flex flex-wrap items-center justify-between py-4 md:py-6 gap-4">

@@ -4,6 +4,7 @@ import { teamService } from "@/services/team.service";
 import { MyInvite, MyRequest } from "@/types/team.type";
 import InviteCard from "@/components/Invites/InviteCard";
 import RequestStatusCard from "@/components/Invites/RequestStatusCard";
+import Helmet from "@/components/Helmet";
 // import { useAuth } from "@/hooks/useAuth";
 
 type Tab = "invites" | "requests";
@@ -74,6 +75,7 @@ export default function MyInvitesPage() {
 
   return (
     <div className="px-4 sm:px-6 lg:px-8 py-8 bg-white dark:bg-gray-900 min-h-screen transition-colors duration-300">
+      <Helmet title="My Invites | Auto API" />
       <div className="mx-auto max-w-3xl">
         {/* Header */}
         <div className="flex items-center gap-2.5 mb-5">

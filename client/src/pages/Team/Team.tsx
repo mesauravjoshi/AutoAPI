@@ -6,6 +6,7 @@ import MembersTab from "@/components/Team/MembersTab";
 import InvitesTab from "@/components/Team/InvitesTab";
 import RequestsTab from "@/components/Team/RequestsTab";
 import InvitePeopleModal from "@/components/Team/InvitePeopleModal";
+import Helmet from "@/components/Helmet";
 
 type Tab = "members" | "invites" | "requests";
 
@@ -15,16 +16,24 @@ export default function TeamPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
 
+  const pageTitle = currentWorkspace
+    ? `${currentWorkspace.name} — Team | Auto API`
+    : "Team | Auto API";
+
   if (!currentWorkspace) {
     return (
-      <div className="px-4 sm:px-6 lg:px-8 py-8 text-sm text-gray-500 dark:text-gray-400">
-        Select a workspace first.
-      </div>
+      <>
+        <Helmet title={pageTitle} />
+        <div className="px-4 sm:px-6 lg:px-8 py-8 text-sm text-gray-500 dark:text-gray-400">
+          Select a workspace first.
+        </div>
+      </>
     );
   }
 
   return (
     <div className="px-4 sm:px-6 lg:px-8 py-8 bg-white dark:bg-gray-900 min-h-screen transition-colors duration-300">
+      <Helmet title={pageTitle} />
       <div className="mx-auto max-w-5xl">
         <div className="flex items-center justify-between gap-4 mb-5">
           <div className="flex items-center gap-2.5">
