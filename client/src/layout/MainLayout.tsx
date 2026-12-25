@@ -41,9 +41,7 @@ export default function MainLayout() {
 
   // }, [activeTab])
 
-  // console.log(location.pathname !== '/request' && location.pathname !== '/');
-  const isNotRequestRoute = location.pathname !== '/request' && location.pathname !== '/';
-  // console.log(isNotRequestRoute);
+  // Always render <Outlet /> so route-level components (like Request's Helmet) mount on /request too
 
   const isAsssideRequired = () => {
     return location.pathname === '/workspace' || location.pathname === '/workspace/list' || location.pathname === '/environments' || location.pathname === '/profile' || location.pathname === '/team' || location.pathname === '/invites'
@@ -67,14 +65,8 @@ export default function MainLayout() {
             <main className="bg-white dark:bg-gray-900 hanuman">
               <div className="flex h-full text-gray-800 dark:text-gray-300">
 
-                {/* Sidebar */}
-                {
-                  isNotRequestRoute && (
-                    <>
-                      <Outlet />
-                    </>
-                  )
-                }
+                {/* Route Outlet (sidebar pages or headless route components like Request) */}
+                <Outlet />
 
                 {/* Main Section */}
                 <div className="flex-1 flex flex-col">
